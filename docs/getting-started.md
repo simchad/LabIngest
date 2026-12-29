@@ -4,9 +4,9 @@
 
 ## 첫 보고서 만들기
 
-1. **[labingest-0.1.1-windows-x64.zip](https://github.com/simchad/LabIngest/releases/download/v0.1.1/labingest-0.1.1-windows-x64.zip)** 전체를 쓰기 가능한 폴더에 압축 해제합니다. Python은 따로 설치할 필요가 없습니다.
+1. **labingest-0.1.1-windows-x64.zip** 전체를 쓰기 가능한 폴더에 압축 해제합니다. Python은 따로 설치할 필요가 없습니다.
 2. **`Run-Demo.cmd`** 를 두 번 클릭합니다. 가상 시료 3개의 보고서가 브라우저에 열립니다.
-3. 실제 파일을 준비할 때는 **`START.html`** 과 `data/DEMO/`의 입력표를 참고하세요. 결과는 `output/reports/<관리번호>/`에 저장됩니다.
+3. 실제 파일을 준비할 때는 **`START.html`** 과 `data/DEMO/`의 입력표를 참고하세요. 결과는 `output/reports/DEMO/`에 저장됩니다.
 
 ## 가상 시료로 보는 통합 결과
 
@@ -23,7 +23,7 @@ Demo-A는 서로 다른 Qubit 런에서 80과 84 ng/μL로 측정된 예입니�
 - **Sample QC Report** — NanoDrop 순도, Qubit 원시료 농도, TapeStation RINe와 28S/18S를 한 표에 정리합니다. 장비 경고와 관찰 내용을 모으고 런별로 Ladder와 전기영동 이미지를 표시합니다.
 - **Sample QC (NanoDrop) Report** — NanoDrop의 순도와 흡광 기반 농도, 시료 부피, 총량 및 판정을 표시합니다.
 
-압축을 푼 폴더에서 PowerShell을 열고 `DEMO`를 관리번호로 바꿔 실행할 수 있습니다.
+압축을 푼 폴더에서 PowerShell을 열고 `DEMO`를 프로젝트명으로 바꿔 실행할 수 있습니다.
 
 ```powershell
 .\labingest.exe DEMO --format combined
