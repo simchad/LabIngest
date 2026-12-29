@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>LabIngest</strong>
-  <p align="center"> Ingest lab data. Simplify QC reporting. Bulit for service providers
+  <p align="center"> Ingest lab data. Simplify QC reporting. Built for service providers
 </p>
 </p>
 
