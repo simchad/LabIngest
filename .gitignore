@@ -1,0 +1,7 @@
+# Local packaging and GitHub Releases attachments
+/staging/
+/artifacts/
+/build/
+/dist/
+/*.zip
+/SHA256SUMS.txt
