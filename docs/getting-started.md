@@ -4,7 +4,7 @@
 
 ## 첫 보고서 만들기
 
-1. **[labingest-0.1.0-windows-x64.zip](https://github.com/simchad/LabIngest/releases/download/v0.1.0/labingest-0.1.0-windows-x64.zip)** 전체를 쓰기 가능한 폴더에 압축 해제합니다. Python은 따로 설치할 필요가 없습니다.
+1. **[labingest-0.1.1-windows-x64.zip](https://github.com/simchad/LabIngest/releases/download/v0.1.1/labingest-0.1.1-windows-x64.zip)** 전체를 쓰기 가능한 폴더에 압축 해제합니다. Python은 따로 설치할 필요가 없습니다.
 2. **`Run-Demo.cmd`** 를 두 번 클릭합니다. 가상 시료 3개의 보고서가 브라우저에 열립니다.
 3. 실제 파일을 준비할 때는 **`START.html`** 과 `data/DEMO/`의 입력표를 참고하세요. 결과는 `output/reports/<관리번호>/`에 저장됩니다.
 
@@ -30,7 +30,29 @@ Demo-A는 서로 다른 Qubit 런에서 80과 84 ng/μL로 측정된 예입니�
 .\labingest.exe DEMO --format nanodrop
 ```
 
-NanoDrop CSV는 관리번호 폴더의 `parsed/`에 JSON으로 저장됩니다. 같은 파일명의 JSON이 있으면 원본을 수정해도 기존 값을 사용합니다. 수정한 CSV를 다시 읽으려면 해당 JSON을 관리번호 폴더 밖으로 백업해 옮긴 뒤 실행하세요. Qubit과 TapeStation은 실행할 때 CSV를 읽습니다. HTML은 브라우저의 인쇄 기능으로 PDF로 저장할 수 있습니다.
+원본 측정값은 관리번호 폴더의 `parsed/`에 JSON으로 저장됩니다. 기본 실행은 원본 변경을 확인하고 필요한 파일만 다시 변환합니다. HTML은 브라우저의 인쇄 기능으로 PDF로 저장할 수 있습니다.
+
+## 시료와 측정 연결
+
+관리번호 폴더에 두 입력표를 둡니다. 예를 들어 Demo-A를 Qubit으로 두 번 측정했다면 시료표에는 한 행, 측정표에는 해당 Qubit 측정 두 행을 기록합니다.
+
+| 파일 | 입력할 내용 |
+|---|---|
+| `sample_manifest.csv` | 시료마다 고유한 `garc_iid`, 표시명, 부피, 판정, 메모 |
+| `measurement_manifest.csv` | 측정마다 시료의 `garc_iid`, 장비, application, 장비별 측정 식별 정보 |
+
+NanoDrop은 원본 파일명과 측정 번호, Qubit은 Run ID와 Sample Order, TapeStation은 런 폴더와 Well 및 Sample Description을 사용합니다. 기존 장비별 입력표는 관리번호 폴더에 `measurement_manifest.csv`가 없을 때만 읽습니다.
+
+## JSON 변환과 보고서 생성 분리
+
+보고서 없이 측정값만 준비하려면 `--parse-only`를 사용하세요. 시료 정보만 바꿨다면 `--parsed-only`로 보고서를 다시 만들 수 있습니다.
+
+```powershell
+.\labingest.exe DEMO --format combined --parse-only
+.\labingest.exe DEMO --format combined --parsed-only
+```
+
+`--parsed-only`는 장비 원본 변경을 확인하지 않습니다. 원본을 추가하거나 수정했다면 기본 명령으로 실행하세요. 시료 입력표와 TapeStation PNG도 그대로 보관하세요.
 
 ## 사용 전 확인
 
